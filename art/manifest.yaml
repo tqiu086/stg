@@ -1,0 +1,150 @@
+# Asset manifest. One entry per asset; Blender scripts, validators and the Unreal importer read this.
+# Sizes are in meters (1 Blender unit = 1 m). Origin = center of the actor. Nose points +Y in Blender.
+# tier: 1 = extruded hull + projected concept art, 2 = hand-modeled. status: todo | greybox | wip | done
+# "crop" names a region of the reference sheet to cut out (transparent PNG goes to art/refs/cutouts/).
+
+defaults:
+  tier: 1
+  status: todo
+  axis_forward: "see art/blender/lib/common.py"
+  unreal_folder: /Game/Art
+
+player:
+  - id: player_form_1
+    ref: art/refs/player_forms.jpg
+    crop: LVL 1
+    size_m: {width: 36, length: 40}
+    tri_budget: 3000
+    sockets: [SOCKET_Core, SOCKET_Muzzle_01, SOCKET_Muzzle_02]
+    levels_used: [1, 2, 3]
+  - id: player_form_2
+    ref: art/refs/player_forms.jpg
+    crop: LVL 2
+    size_m: {width: 36, length: 40}
+    tri_budget: 3000
+    sockets: [SOCKET_Core, SOCKET_Muzzle_01, SOCKET_Muzzle_02]
+    levels_used: [4, 5, 6]
+  - id: player_form_3
+    ref: art/refs/player_forms.jpg
+    crop: LVL 3
+    size_m: {width: 36, length: 40}
+    tri_budget: 3500
+    sockets: [SOCKET_Core, SOCKET_Muzzle_01, SOCKET_Muzzle_02]
+    levels_used: [7, 8, 9]
+  - id: player_form_4
+    ref: art/refs/player_forms.jpg
+    crop: LVL 4
+    size_m: {width: 36, length: 40}
+    tri_budget: 4000
+    sockets: [SOCKET_Core, SOCKET_Muzzle_01, SOCKET_Muzzle_02]
+    levels_used: [10, 11, 12]
+  - id: player_form_5
+    ref: art/refs/player_forms.jpg
+    crop: LVL 5
+    size_m: {width: 36, length: 40}
+    tri_budget: 4500
+    sockets: [SOCKET_Core, SOCKET_Muzzle_01, SOCKET_Muzzle_02]
+    levels_used: [13, 14, 15]
+
+enemies:
+  - id: enemy_small
+    ref: art/refs/enemies_small_medium_large.jpg
+    crop: small
+    size_m: {width: 30, length: 30}
+    tri_budget: 1500
+    sockets: [SOCKET_Muzzle_01]
+  - id: enemy_medium
+    ref: art/refs/enemies_small_medium_large.jpg
+    crop: medium
+    size_m: {width: 50, length: 50}
+    tri_budget: 2500
+    sockets: [SOCKET_Muzzle_01, SOCKET_Muzzle_02, SOCKET_Muzzle_03]
+  - id: enemy_large
+    ref: art/refs/enemies_small_medium_large.jpg
+    crop: large
+    size_m: {width: 80, length: 80}
+    tri_budget: 4000
+    sockets: [SOCKET_Muzzle_01, SOCKET_Muzzle_02, SOCKET_Muzzle_03, SOCKET_Muzzle_04, SOCKET_Muzzle_05, SOCKET_Muzzle_06]
+  - id: enemy_giant
+    ref: art/refs/enemy_giant.jpg
+    note: draft is a side/3-4 style view; needs a top-down read. Laser muzzle at the red center.
+    size_m: {width: 130, length: 130}
+    tri_budget: 6000
+    sockets: [SOCKET_LaserMuzzle]
+
+bosses:
+  - id: boss_shotgun
+    ref: art/refs/boss_shotgun.jpg
+    note: draft is in perspective; derive a top-down view first.
+    size_m: {width: 220, length: 220}
+    tri_budget: 10000
+    sockets: [SOCKET_FanMuzzle, SOCKET_AimedMuzzle]
+  - id: boss_machinegun
+    ref: art/refs/boss_machinegun.jpg
+    note: draft is in perspective; derive a top-down view first.
+    size_m: {width: 220, length: 220}
+    tri_budget: 10000
+    sockets: [SOCKET_Left_Row_01, SOCKET_Left_Row_02, SOCKET_Left_Row_03, SOCKET_Left_Row_04, SOCKET_Left_Row_05, SOCKET_Right_Row_01, SOCKET_Right_Row_02, SOCKET_Right_Row_03, SOCKET_Right_Row_04, SOCKET_Right_Row_05, SOCKET_RandomRoundMuzzle]
+
+pickups:
+  - id: trophy_1
+    ref: art/refs/trophies.jpg
+    crop: 1st (bronze)
+    size_m: {width: 20, length: 20}
+    tri_budget: 1500
+  - id: trophy_2
+    ref: art/refs/trophies.jpg
+    crop: 2nd (silver)
+    size_m: {width: 20, length: 20}
+    tri_budget: 1500
+  - id: trophy_3
+    ref: art/refs/trophies.jpg
+    crop: 3rd (gold)
+    size_m: {width: 20, length: 20}
+    tri_budget: 1500
+  - id: trophy_4
+    ref: art/refs/trophies.jpg
+    crop: 4th
+    size_m: {width: 20, length: 20}
+    tri_budget: 2000
+  - id: trophy_5
+    ref: art/refs/trophies.jpg
+    crop: 5th
+    size_m: {width: 20, length: 20}
+    tri_budget: 2000
+  - id: orb_blue
+    size_m: {width: 6, length: 6}
+    tri_budget: 200
+    note: simple emissive sphere, no reference
+  - id: orb_pink
+    size_m: {width: 6, length: 6}
+    tri_budget: 200
+    note: simple emissive sphere, no reference
+
+projectiles:
+  - id: bullet_player
+    size_m: {width: 3, length: 12}
+    tri_budget: 100
+    note: blue; instanced mesh
+  - id: bullet_enemy_round
+    size_m: {width: 8, length: 8}
+    tri_budget: 100
+    note: red; instanced mesh
+  - id: bullet_enemy_long
+    size_m: {width: 5, length: 30}
+    tri_budget: 100
+    note: red; instanced mesh
+
+background:   # optional, last priority
+  - id: bg_starfield
+    ref: art/refs/bg_starfield.jpg
+    note: scrolling texture on a large plane, no mesh work
+  - id: bg_platform_kit
+    ref: art/refs/bg_platforms.jpg
+    note: slice into separate sprites; place on planes
+  - id: bg_connector_kit
+    ref: art/refs/bg_connectors.jpg
+    note: slice into separate sprites; links between platforms
+  - id: bg_decor_kit
+    ref: art/refs/bg_decor.jpg
+    note: slice into separate sprites; decoration on platforms

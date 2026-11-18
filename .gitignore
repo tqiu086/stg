@@ -1,0 +1,48 @@
+# Unreal generated folders
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Build/
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
+
+# IDE and generated project files
+.vs/
+.vscode/
+.idea/
+*.sln
+*.slnx
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+Backup/
+UpgradeLog*.htm
+
+# Build artifacts
+*.pdb
+*.obj
+*.exe
+*.dll
+*.lib
+*.exp
+*.ilk
+
+# Generated art output (rebuilt by art/blender/build_*.py)
+art/export/
+
+# Blender backups and Python cache
+*.blend1
+*.blend2
+__pycache__/
+*.pyc
+
+# Local, machine-specific Claude Code settings
+.claude/settings.local.json
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store

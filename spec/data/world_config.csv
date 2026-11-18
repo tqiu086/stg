@@ -1,0 +1,51 @@
+Name,Value,Unit,Note
+UnitsPerMeter,100,uu/m,1 spec-meter = 100 Unreal units (1 Blender unit = 1 m)
+WindowWidth,800,m,Visible battle window
+WindowHeight,900,m,Visible battle window
+WindowAspect,0.888889,ratio,8:9 -> 960x1080 px at 1080p (half of screen width)
+FieldWidth,1200,m,Window + 200 m each side
+FieldHeight,900,m,No vertical scroll (background scrolls)
+CameraFollowRatio,0.357143,ratio,camera lateral = player lateral * ratio (200/560); clamp to CameraMaxLateralOffset
+CameraMaxLateralOffset,200,m,
+PlayerMoveLimitLateral,560,m,+/- from field center (40 m margin to field edge when camera at limit)
+PlayerMoveLimitForward,410,m,+/- from window center (450 - 40 margin)
+PlayerMoveSpeed,400,m/s,ASSUMED A1
+PlayerBulletSpeed,1500,m/s,ASSUMED A2
+PlayerFireRateHz,5,shots/s,spec
+PlayerLaneSpacing,10,m,ASSUMED A3 spacing between parallel lanes
+PlayerCoreRadius,5,m,Only the blinking core takes damage
+PlayerHullRadius,18,m,ASSUMED A3 blocks against enemy hulls; no damage
+PlayerPickupRadius,20,m,ASSUMED A3 orbs and trophies
+PlayerInvulnSeconds,1.0,s,ASSUMED A4 after a bullet hits the core
+PlayerKnockbackSpeed,150,m/s,ASSUMED A4 on hull-vs-hull contact
+PlayerKnockbackDuration,0.15,s,ASSUMED A4
+LaserChargeMax,3.0,s,spec; auto-fires at full charge
+LaserExtendSpeed,1000,m/s,spec
+LaserTickSeconds,0.2,s,spec
+BombRadius,450,m,Centered on window center
+BombStartsReady,1,bool,ASSUMED A13
+EnemySeatLateralHalf,400,m,Seating zone lateral +/- from field center
+EnemySeatForwardMin,100,m,Seating zone forward range (up is +)
+EnemySeatForwardMax,380,m,
+EnemySpawnForward,500,m,Enemies enter from above the window
+EnemySeatMinGap,20,m,Minimum gap between hulls
+CullLateral,700,m,Delete bullets and pickups outside this box
+CullForward,550,m,
+OrbDiameter,6,m,
+TrophyDiameter,20,m,
+OrbFallSpeed,120,m/s,ASSUMED A7
+TrophyFallSpeed,120,m/s,ASSUMED A7
+BlueOrbXp,1,xp,spec (before trophy multiplier)
+PinkOrbXp,1,xp,spec (before trophy multiplier)
+PinkOrbHp,1,hp,spec (before trophy multiplier)
+PinkOrbRange,20,m,Player core to enemy hull edge; ASSUMED A3
+TrophyDropChance,0.2,prob,Medium and larger enemies
+TrophyDropOnHit,0,bool,ASSUMED A6: 0 = roll on kill; 1 = roll on every hit (literal spec)
+TrophyLevelMax,6,level,
+TrophyFormMax,5,form,Level 6 uses form 5
+BossTrophyDrops,6,count,
+WaveClearDelay,2.0,s,ASSUMED A8
+WavesPerLoop,10,count,Wave 10 is the boss
+IntervalReducePerBossDefeat,0.1,s,Applies to round and long bullet intervals of normal enemies
+BulletDamageBase,5,hp,Round and long bullets
+BulletDamagePerBossDefeat,5,hp,No cap

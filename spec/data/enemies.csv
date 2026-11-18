@@ -1,0 +1,5 @@
+Type,Size_m,HpBase,HpPerBossDefeat,TurnRate_dps,Score,RoundLanes,RoundInterval_s,RoundIntervalMin_s,LongLanes,LongInterval_s,LongIntervalMin_s,LaserCharge_s,LaserFire_s,LaserCooldown_s,LaserCooldownMin_s,LaserCooldownReducePerDefeat_s,LaserWidth_m,LaserTickDamage,LaserTickDamagePerDefeat,Note
+small,30,10,5,90,100,0,0,0,1,2.0,0.5,0,0,0,0,0,0,0,0,"1 vertical long-bullet lane every 2 s; turns fastest"
+medium,50,40,10,60,300,3,1.0,0.1,0,0,0,0,0,0,0,0,0,0,0,"3 vertical round lanes every 1 s"
+large,80,80,15,40,600,4,0.5,0.1,2,1.0,0.1,0,0,0,0,0,0,0,0,"4 round lanes from center every 0.5 s; plus 1 long lane on each side (2 total) every 1 s; both intervals reduce per boss defeat"
+giant,130,120,20,25,1500,0,0,0,0,0,0,3.0,6.0,10.0,2.0,2.0,15,2,2,"Laser only (no bullets). Charges 3 s (can turn, white telegraph beam), fires 6 s (cannot turn), then cooldown. Laser cannot be shot down; vanishes if giant dies"
