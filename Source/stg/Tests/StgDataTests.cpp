@@ -154,7 +154,9 @@ bool FStgEnemiesBossesBulletsTest::RunTest(const FString&)
 	TestEqual(TEXT("machine-gun screen grid angle deg"), MachineGun->ScreenGridAngle_deg, 30.f);
 	TestEqual(TEXT("machine-gun screen grid interval s"), MachineGun->ScreenGridInterval_s, 0.25f);
 	TestEqual(TEXT("machine-gun phases s (v1.2)"), FVector2D(MachineGun->BossGridPhase_s, MachineGun->ScreenGridPhase_s), FVector2D(10.0, 14.0));
-	TestEqual(TEXT("machine-gun boss grid lines / spacing"), FVector2D(MachineGun->BossGridLines, MachineGun->BossGridSpacing_m), FVector2D(7.0, 35.0));
+	TestEqual(TEXT("machine-gun aimed muzzles / spacing (v1.4)"), FVector2D(MachineGun->BossGridMuzzles, MachineGun->BossGridSpacing_m), FVector2D(5.0, 50.0));
+	TestEqual(TEXT("machine-gun aimed rows per muzzle (v1.3)"), MachineGun->BossGridLines, 2);
+	TestEqual(TEXT("machine-gun aimed rows angle deg (v1.3)"), MachineGun->BossGridAngle_deg, 5.f);
 	TestEqual(TEXT("round bullet speed (v0.2: /4, v0.5: /2.5)"), Round->Speed_mps, 50.f);
 	TestEqual(TEXT("long bullet speed (v0.2: /4, v0.5: /2.5)"), Long->Speed_mps, 200.f);
 	TestEqual(TEXT("player bullet speed"), Player->Speed_mps, 1500.f);

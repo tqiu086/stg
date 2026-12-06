@@ -358,14 +358,21 @@ bool FStgBossGridPhaseTest::RunTest(const FString&)
 	OnlyBoss.ScreenGridPhase_s = 0.f;
 	TestEqual(TEXT("no screen-grid phase: always the boss grid"), (int32)StgRules::BossGridPhaseAt(OnlyBoss, 15.0), (int32)EStgGridPhase::Boss);
 
-	// Boss grid muzzles: 7 lines 35 m apart across the boss, centered, all on the 220 m hull.
+	// v1.4 aimed rows: 5 muzzles 50 m apart across the boss, each 2 rows 5 deg apart centered on the aim.
 	const TArray<float> Offsets = StgRules::BossGridOffsetsM(Mg);
-	if (TestEqual(TEXT("7 boss-grid muzzles"), Offsets.Num(), 7))
+	if (TestEqual(TEXT("5 aimed-row muzzles"), Offsets.Num(), 5))
 	{
-		TestEqual(TEXT("first muzzle offset"), Offsets[0], -105.f, 1e-4f);
-		TestEqual(TEXT("middle muzzle offset"), Offsets[3], 0.f, 1e-4f);
-		TestEqual(TEXT("last muzzle offset"), Offsets[6], 105.f, 1e-4f);
-		TestTrue(TEXT("all muzzles on the hull"), FMath::Abs(Offsets[6]) <= Mg.Size_m * 0.5f);
+		TestEqual(TEXT("first muzzle offset"), Offsets[0], -100.f, 1e-4f);
+		TestEqual(TEXT("middle muzzle offset"), Offsets[2], 0.f, 1e-4f);
+		TestEqual(TEXT("last muzzle offset"), Offsets[4], 100.f, 1e-4f);
+		TestTrue(TEXT("all muzzles on the hull"), FMath::Abs(Offsets[4]) <= Mg.Size_m * 0.5f);
+	}
+	const TArray<float> Angles = StgRules::BossGridRowAnglesDeg(Mg);
+	if (TestEqual(TEXT("2 aimed rows"), Angles.Num(), 2))
+	{
+		TestEqual(TEXT("left row -2.5 deg"), Angles[0], -2.5f, 1e-4f);
+		TestEqual(TEXT("right row +2.5 deg"), Angles[1], 2.5f, 1e-4f);
+		TestEqual(TEXT("rows 5 deg apart"), Angles[1] - Angles[0], 5.f, 1e-4f);
 	}
 	return true;
 }

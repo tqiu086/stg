@@ -143,7 +143,7 @@ TArray<float> StgRules::BossAimedSpreadDeg(const FStgBossRow& Row)
 
 EStgGridPhase StgRules::BossGridPhaseAt(const FStgBossRow& Row, double T)
 {
-	const double B = Row.BossGridLines > 0 && Row.BossGridInterval_s > 0.f ? FMath::Max(0.f, Row.BossGridPhase_s) : 0.0;
+	const double B = Row.BossGridMuzzles > 0 && Row.BossGridLines > 0 && Row.BossGridInterval_s > 0.f ? FMath::Max(0.f, Row.BossGridPhase_s) : 0.0;
 	const double S = Row.ScreenGridSpacing_m > 0.f && Row.ScreenGridInterval_s > 0.f ? FMath::Max(0.f, Row.ScreenGridPhase_s) : 0.0;
 	if (B <= 0.0 && S <= 0.0) return EStgGridPhase::None;
 	if (S <= 0.0) return EStgGridPhase::Boss;
@@ -154,9 +154,19 @@ EStgGridPhase StgRules::BossGridPhaseAt(const FStgBossRow& Row, double T)
 TArray<float> StgRules::BossGridOffsetsM(const FStgBossRow& Row)
 {
 	TArray<float> Out;
+	for (int32 K = 0; K < Row.BossGridMuzzles; ++K)
+	{
+		Out.Add((K - (Row.BossGridMuzzles - 1) * 0.5f) * Row.BossGridSpacing_m);
+	}
+	return Out;
+}
+
+TArray<float> StgRules::BossGridRowAnglesDeg(const FStgBossRow& Row)
+{
+	TArray<float> Out;
 	for (int32 K = 0; K < Row.BossGridLines; ++K)
 	{
-		Out.Add((K - (Row.BossGridLines - 1) * 0.5f) * Row.BossGridSpacing_m);
+		Out.Add((K - (Row.BossGridLines - 1) * 0.5f) * Row.BossGridAngle_deg);
 	}
 	return Out;
 }

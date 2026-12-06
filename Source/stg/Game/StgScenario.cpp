@@ -567,7 +567,7 @@ void UStgScenarioRunner::BuildF()
 	// v1.2: the machine-gun boss alternates 10 s boss grid / 14 s screen grid with no pause. Times below
 	// are seconds after it settled (its pattern clock starts then).
 	auto Mg = [this]() { return Game->GetEnemies()[0]; };
-	auto PhaseName = [](EStgGridPhase P) { return P == EStgGridPhase::Boss ? TEXT("boss grid") : P == EStgGridPhase::Screen ? TEXT("screen grid") : TEXT("none"); };
+	auto PhaseName = [](EStgGridPhase P) { return P == EStgGridPhase::Boss ? TEXT("aimed rows") : P == EStgGridPhase::Screen ? TEXT("screen grid") : TEXT("none"); };
 	struct FGridProbe { int32 Last = -1; float LastTime = 0.f; float MaxGap = 0.f; float Start = 0.f; int32 BossAtSwitch = 0; };
 	TSharedRef<FGridProbe> Probe = MakeShared<FGridProbe>();
 	// t = 9 s: still the boss grid, and only the boss has fired long bullets.

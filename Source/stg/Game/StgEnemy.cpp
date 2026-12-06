@@ -311,16 +311,21 @@ void AStgEnemy::FireBoss(float Dt, AStgGameMode& Game)
 	const float Speed = Long ? Long->Speed_mps : 0.f;
 	if (GridPhase == EStgGridPhase::Boss)
 	{
-		// Boss grid (option 1): muzzles across the whole boss fire both ways, BossGridAngle either side
-		// of its facing, so the lines cross just under it and follow it as it turns toward the player.
-		FStgGridCannon Tick;   // all muzzles fire together: one shared timer, phase 0
+		// Aimed rows (v1.4): BossGridMuzzles muzzles across the boss each fire BossGridLines rows of long
+		// bullets, BossGridAngle apart and centered on the player's core. Every muzzle aims at the core, so
+		// the lines from different muzzles converge and cross as they close in; re-aimed at every shot.
+		FStgGridCannon Tick;   // all rows fire together: one shared timer, phase 0
 		StgRules::GridShots(Tick, BossRow.BossGridInterval_s, GridClock, Dt, [&](float AgeS)
 		{
-			for (const float Offset : StgRules::BossGridOffsetsM(BossRow))
+			const TArray<float> Offsets = StgRules::BossGridOffsetsM(BossRow);
+			const TArray<float> Angles = StgRules::BossGridRowAnglesDeg(BossRow);
+			for (const float Offset : Offsets)
 			{
 				const FVector2D Muzzle = EdgeMuzzle(Offset);
-				for (const float Angle : { FacingDeg + BossRow.BossGridAngle_deg, FacingDeg - BossRow.BossGridAngle_deg })
+				const float AimDeg = Player ? Stg::DegFromDir(Player->GetCorePos() - Muzzle) : FacingDeg;
+				for (const float RowDeg : Angles)
 				{
+					const float Angle = AimDeg + RowDeg;
 					Bullets.Fire(EStgBulletKind::EnemyLong, Muzzle + Stg::DirFromDeg(Angle) * (Speed * AgeS), Angle, Damage);
 					++LongBulletsFired;
 					++LongFiredBossGrid;

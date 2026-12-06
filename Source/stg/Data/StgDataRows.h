@@ -100,10 +100,11 @@ struct STG_API FStgBossRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stg") float AimedLongSpread_deg = 0.f;  // v0.8: angle between neighbouring aimed bullets
 	// v1.2 machine-gun boss: alternates the boss grid (BossGridPhase_s) and the screen grid (ScreenGridPhase_s), no pause.
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stg") float BossGridPhase_s = 0.f;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stg") int32 BossGridLines = 0;          // lines each way, muzzles across the whole boss
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stg") int32 BossGridMuzzles = 0;        // v1.4: muzzles across the boss, each fires BossGridLines rows
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stg") int32 BossGridLines = 0;          // v1.3: rows per muzzle, aimed at the player
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stg") float BossGridSpacing_m = 0.f;    // lateral distance between muzzles
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stg") float BossGridAngle_deg = 0.f;    // either side of the boss facing
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stg") float BossGridInterval_s = 0.f;   // every muzzle fires both ways every interval
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stg") float BossGridAngle_deg = 0.f;    // v1.3: angle between neighbouring rows, centered on the player
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stg") float BossGridInterval_s = 0.f;   // every row fires one long bullet every interval
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stg") float ScreenGridPhase_s = 0.f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stg") float ScreenGridSpacing_m = 0.f;  // v1.1 side cannons: lateral distance between parallel lines
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stg") float ScreenGridAngle_deg = 0.f;  // each line family's angle from straight down

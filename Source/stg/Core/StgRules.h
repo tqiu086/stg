@@ -120,8 +120,10 @@ namespace StgRules
 	 * length (or no lines) is skipped; None if neither is set up.
 	 */
 	STG_API EStgGridPhase BossGridPhaseAt(const FStgBossRow& Row, double T);
-	/** Boss grid muzzles: lateral offsets (m) from the boss center, BossGridSpacing apart, centered. */
+	/** Boss grid muzzles: BossGridMuzzles lateral offsets (m) from the boss center, BossGridSpacing apart, centered. */
 	STG_API TArray<float> BossGridOffsetsM(const FStgBossRow& Row);
+	/** Boss grid rows (v1.3): angle offsets (deg) from the aim at the player, BossGridAngle apart, centered on 0. */
+	STG_API TArray<float> BossGridRowAnglesDeg(const FStgBossRow& Row);
 	STG_API TArray<FStgGridCannon> ScreenGridCannons(const FStgBossRow& Row, float BulletSpeedMps, float TopM, float BottomM, float LeftM, float RightM);
 	/**
 	 * Shots of one cannon or muzzle (any grid) in the frame that ended at Clock (seconds since the grid started):
