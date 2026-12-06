@@ -9,109 +9,266 @@ defaults:
   axis_forward: "see art/blender/lib/common.py"
   unreal_folder: /Game/Art
 
+dev:
+  - id: axis_test
+    note: arrow for the FBX axis/scale test (art/blender/axis_test.py). Nose +Y, right marker +X, top fin +Z.
+    size_m: {width: 2, length: 10}
+    tri_budget: 200
+    sockets: [SOCKET_Tip, SOCKET_Right, SOCKET_Top]
+    unreal_folder: /Game/Dev
+
 player:
   - id: player_form_1
     ref: art/refs/player_forms.jpg
     crop: LVL 1
+    crop_box_px: [10, 85, 165, 300]   # x0, y0, x1, y1 of the LVL 1 panel in the ref sheet
     size_m: {width: 36, length: 40}
+    hull_thickness_m: 3
     tri_budget: 3000
     sockets: [SOCKET_Core, SOCKET_Muzzle_01, SOCKET_Muzzle_02]
+    muzzle_layout: {spacing: PlayerLaneSpacing, lanes: [-0.5, 0.5]}
     levels_used: [1, 2, 3]
   - id: player_form_2
     ref: art/refs/player_forms.jpg
     crop: LVL 2
+    crop_box_px: [167, 112, 298, 278]   # x0, y0, x1, y1 of the LVL 2 ship (above its flames)
     size_m: {width: 36, length: 40}
+    hull_thickness_m: 3
     tri_budget: 3000
     sockets: [SOCKET_Core, SOCKET_Muzzle_01, SOCKET_Muzzle_02]
+    muzzle_layout: {spacing: PlayerLaneSpacing, lanes: [-0.5, 0.5]}
     levels_used: [4, 5, 6]
+    cutout:   # orange flames like form 1; the dark-red wing borders sit below the default value_min and split the wings off
+      value_min: 0.15
+      close_px: 3
+      min_part_fraction: 0.05
   - id: player_form_3
     ref: art/refs/player_forms.jpg
     crop: LVL 3
+    crop_box_px: [307, 96, 445, 278]   # x0, y0, x1, y1 of the LVL 3 ship (above its flames)
     size_m: {width: 36, length: 40}
+    hull_thickness_m: 3
     tri_budget: 3500
     sockets: [SOCKET_Core, SOCKET_Muzzle_01, SOCKET_Muzzle_02]
+    muzzle_layout: {spacing: PlayerLaneSpacing, lanes: [-0.5, 0.5]}
     levels_used: [7, 8, 9]
+    cutout:   # white hull on black; flames are far brighter than the red trim (V >= 0.7 vs ~0.6); white-hot cores split off and are dropped
+      flame_hue: [[0.9, 1.0], [0.0, 0.17]]
+      flame_sat_min: 0.2
+      flame_value_min: 0.7
+      emissive: {hue: [[0.93, 1.0], [0.0, 0.04]], sat_min: 0.5, value_min: 0.6}   # glowing gems and cannon tips
   - id: player_form_4
     ref: art/refs/player_forms.jpg
     crop: LVL 4
+    crop_box_px: [450, 96, 593, 280]   # x0, y0, x1, y1 of the LVL 4 ship (above its flames)
     size_m: {width: 36, length: 40}
+    hull_thickness_m: 3
     tri_budget: 4000
     sockets: [SOCKET_Core, SOCKET_Muzzle_01, SOCKET_Muzzle_02]
+    muzzle_layout: {spacing: PlayerLaneSpacing, lanes: [-0.5, 0.5]}
     levels_used: [10, 11, 12]
+    cutout:   # white hull on black; flames are far brighter than the red trim (V >= 0.7 vs ~0.6); white-hot cores split off and are dropped
+      flame_hue: [[0.9, 1.0], [0.0, 0.17]]
+      flame_sat_min: 0.2
+      flame_value_min: 0.7
+      emissive: {hue: [[0.93, 1.0], [0.0, 0.04]], sat_min: 0.5, value_min: 0.6}   # glowing gems and cannon tips
   - id: player_form_5
     ref: art/refs/player_forms.jpg
     crop: LVL 5
+    crop_box_px: [594, 88, 743, 272]   # x0, y0, x1, y1 of the LVL 5 ship (above its flames)
     size_m: {width: 36, length: 40}
+    hull_thickness_m: 3
     tri_budget: 4500
     sockets: [SOCKET_Core, SOCKET_Muzzle_01, SOCKET_Muzzle_02]
+    muzzle_layout: {spacing: PlayerLaneSpacing, lanes: [-0.5, 0.5]}
     levels_used: [13, 14, 15]
+    cutout:   # white hull on black; flames are far brighter than the red trim (V >= 0.7 vs ~0.6); white-hot cores split off and are dropped
+      flame_hue: [[0.9, 1.0], [0.0, 0.17]]
+      flame_sat_min: 0.2
+      flame_value_min: 0.7
+      emissive: {hue: [[0.93, 1.0], [0.0, 0.04]], sat_min: 0.5, value_min: 0.6}   # glowing gems and cannon tips
 
 enemies:
   - id: enemy_small
     ref: art/refs/enemies_small_medium_large.jpg
     crop: small
-    size_m: {width: 30, length: 30}
+    crop_box_px: [20, 58, 145, 345]
+    size_m: {csv: enemies, row: small}   # = Size_m in spec/data/enemies.csv
+    hull_thickness_m: 2.5
     tri_budget: 1500
     sockets: [SOCKET_Muzzle_01]
+    muzzle_layout: {spacing: EnemyLaneSpacing, lanes: [0]}
+    cutout:   # silver hull on black; grid lines peak at V 0.11, so value_min 0.14 drops them
+      value_min: 0.14
+      flame_sat_min: 0.3
+      flame_hue: [[0.88, 1.0], [0.0, 0.06]]
+      open_px: 0
+      close_px: 3
+      min_part_fraction: 0.05
+      emissive: {hue: [[0.9, 1.0], [0.0, 0.05]], sat_min: 0.45, value_min: 0.3}
   - id: enemy_medium
     ref: art/refs/enemies_small_medium_large.jpg
     crop: medium
-    size_m: {width: 50, length: 50}
+    crop_box_px: [232, 58, 498, 395]
+    size_m: {csv: enemies, row: medium}   # = Size_m in spec/data/enemies.csv
+    hull_thickness_m: 4
     tri_budget: 2500
     sockets: [SOCKET_Muzzle_01, SOCKET_Muzzle_02, SOCKET_Muzzle_03]
+    muzzle_layout: {spacing: EnemyLaneSpacing, lanes: [-1, 0, 1]}
+    cutout:   # silver hull on black; grid lines peak at V 0.11, so value_min 0.14 drops them
+      value_min: 0.14
+      flame_sat_min: 0.3
+      flame_hue: [[0.88, 1.0], [0.0, 0.06]]
+      open_px: 0
+      close_px: 3
+      min_part_fraction: 0.05
+      emissive: {hue: [[0.9, 1.0], [0.0, 0.05]], sat_min: 0.45, value_min: 0.3}
   - id: enemy_large
     ref: art/refs/enemies_small_medium_large.jpg
     crop: large
-    size_m: {width: 80, length: 80}
+    crop_box_px: [508, 55, 812, 466]
+    size_m: {csv: enemies, row: large}   # = Size_m in spec/data/enemies.csv
+    hull_thickness_m: 6
     tri_budget: 4000
     sockets: [SOCKET_Muzzle_01, SOCKET_Muzzle_02, SOCKET_Muzzle_03, SOCKET_Muzzle_04, SOCKET_Muzzle_05, SOCKET_Muzzle_06]
+    # 4 round lanes around the center line, then the 2 long lanes at the hull edges (A19)
+    muzzle_layout: {spacing: EnemyLaneSpacing, lanes: [-1.5, -0.5, 0.5, 1.5], edges: true}
+    cutout:   # silver hull on black; grid lines peak at V 0.11, so value_min 0.14 drops them
+      value_min: 0.14
+      flame_sat_min: 0.3
+      flame_hue: [[0.88, 1.0], [0.0, 0.06]]
+      open_px: 0
+      close_px: 3
+      min_part_fraction: 0.05
+      emissive: {hue: [[0.9, 1.0], [0.0, 0.05]], sat_min: 0.45, value_min: 0.3}
   - id: enemy_giant
     ref: art/refs/enemy_giant.jpg
-    note: draft is a side/3-4 style view; needs a top-down read. Laser muzzle at the red center.
-    size_m: {width: 130, length: 130}
+    note: draft is near top-down but nose LEFT (flames exit right) with a slight tilt. Laser muzzle at the red center.
+    topdown_ref: art/refs/topdown/enemy_giant_topdown.png   # made by tools/make_topdown.py
+    topdown:
+      crop_box_px: [150, 55, 600, 390]
+      blank_boxes_px: [[602, 120, 720, 320], [550, 25, 680, 72]]   # engine flames; the label text
+      mirror_axis: {row: 220}        # through the red core
+      keep_half: top                 # the turret silhouette side
+      rotate_cw_deg: 90              # nose (left) -> up
+    size_m: {csv: enemies, row: giant}   # = Size_m in spec/data/enemies.csv
+    hull_thickness_m: 8
     tri_budget: 6000
     sockets: [SOCKET_LaserMuzzle]
+    muzzle_layout: {spacing: EnemyLaneSpacing, lanes: [0]}   # laser leaves the front edge (user, 2026-11-18)
+    cutout:   # derived top-down view; background V ~0.1; flames already blanked, red pods are hull
+      value_min: 0.2
+      flame_hue: []
+      open_px: 0
+      close_px: 2
+      min_part_fraction: 0.05
+      emissive: {hue: [[0.9, 1.0], [0.0, 0.05]], sat_min: 0.45, value_min: 0.3}
 
 bosses:
+  # The user's own 3D models (made in another tool, 2026-11-18), built by art/blender/lib/imported.py:
+  # keep only the main hull (generator debris outside the body is dropped), nose -> +Y, fit size_m,
+  # compress the height to hull_thickness_m with the top at hull_top_m (bullets draw at 8 m, above it),
+  # decimate to tri_budget, export base color + an emissive mask of the red glows.
+  # Sockets sit where StgEnemy.cpp fires from (EdgeMuzzle: on the Size_m/2 circle; rows from bosses.csv).
   - id: boss_shotgun
     ref: art/refs/boss_shotgun.jpg
-    note: draft is in perspective; derive a top-down view first.
-    size_m: {width: 220, length: 220}
+    model_ref: art/refs/models/boss_shotgun_src.blend
+    source_nose: -X   # spike / barrel end (checked in the top preview: nose up)
+    note: source has 10 small flat pieces beside the hull (the concept's HUD label and frame); removed.
+    size_m: {csv: bosses, row: boss_shotgun}
+    hull_thickness_m: 20
+    hull_top_m: 4
     tri_budget: 10000
     sockets: [SOCKET_FanMuzzle, SOCKET_AimedMuzzle]
+    emissive: {hue: [[0.94, 1.0], [0.0, 0.05]], sat_min: 0.4, value_min: 0.3}   # the red glows of the texture
   - id: boss_machinegun
     ref: art/refs/boss_machinegun.jpg
-    note: draft is in perspective; derive a top-down view first.
-    size_m: {width: 220, length: 220}
+    model_ref: art/refs/models/boss_machinegun_src.blend
+    source_nose: -X   # spike / barrel end (checked in the top preview: nose up)
+    note: source has 2 flat sheets beside the side guns (the concept's red bullet spray); removed.
+    size_m: {csv: bosses, row: boss_machinegun}
+    hull_thickness_m: 20
+    hull_top_m: 4
     tri_budget: 10000
     sockets: [SOCKET_Left_Row_01, SOCKET_Left_Row_02, SOCKET_Left_Row_03, SOCKET_Left_Row_04, SOCKET_Left_Row_05, SOCKET_Right_Row_01, SOCKET_Right_Row_02, SOCKET_Right_Row_03, SOCKET_Right_Row_04, SOCKET_Right_Row_05, SOCKET_RandomRoundMuzzle]
+    emissive: {hue: [[0.94, 1.0], [0.0, 0.05]], sat_min: 0.4, value_min: 0.3}   # the red glows of the texture
 
 pickups:
   - id: trophy_1
     ref: art/refs/trophies.jpg
     crop: 1st (bronze)
+    crop_box_px: [45, 215, 165, 360]
     size_m: {width: 20, length: 20}
     tri_budget: 1500
+    hull_thickness_m: 2
+    view: front           # a cup seen from above is a circle; the front-view icon lies on the play plane
+    cutout:               # metal on black above a wooden shelf (shelf starts at sheet row 342)
+      value_min: 0.07
+      flame_hue: []
+      open_px: 0
+      close_px: 1
+      keep_holes_over_px: 40   # the gaps inside the handles
+      ground_row_px: 125
   - id: trophy_2
     ref: art/refs/trophies.jpg
     crop: 2nd (silver)
+    crop_box_px: [165, 170, 310, 360]
     size_m: {width: 20, length: 20}
     tri_budget: 1500
+    hull_thickness_m: 2
+    view: front           # a cup seen from above is a circle; the front-view icon lies on the play plane
+    cutout:               # metal on black above a wooden shelf (shelf starts at sheet row 342)
+      value_min: 0.07
+      flame_hue: []
+      open_px: 0
+      close_px: 1
+      keep_holes_over_px: 40   # the gaps inside the handles
+      ground_row_px: 170
   - id: trophy_3
     ref: art/refs/trophies.jpg
     crop: 3rd (gold)
+    crop_box_px: [309, 150, 448, 360]
     size_m: {width: 20, length: 20}
     tri_budget: 1500
+    hull_thickness_m: 2
+    view: front           # a cup seen from above is a circle; the front-view icon lies on the play plane
+    cutout:               # metal on black above a wooden shelf (shelf starts at sheet row 340)
+      value_min: 0.07
+      flame_hue: []
+      open_px: 0
+      close_px: 1
+      keep_holes_over_px: 150  # the gaps inside the handles (a dark patch in the foot is smaller)
+      ground_row_px: 190
   - id: trophy_4
     ref: art/refs/trophies.jpg
-    crop: 4th
+    crop: 4th (jeweled gold)
+    crop_box_px: [447, 68, 577, 360]
     size_m: {width: 20, length: 20}
     tri_budget: 2000
+    hull_thickness_m: 2
+    view: front           # a cup seen from above is a circle; the front-view icon lies on the play plane
+    cutout:               # metal on black above a wooden shelf (shelf starts at sheet row 340)
+      value_min: 0.07
+      flame_hue: []
+      open_px: 0
+      close_px: 1
+      keep_holes_over_px: 40   # the gaps inside the handles
+      ground_row_px: 272
   - id: trophy_5
     ref: art/refs/trophies.jpg
-    crop: 5th
+    crop: 5th (crystal, angel)
+    crop_box_px: [577, 16, 732, 360]
     size_m: {width: 20, length: 20}
     tri_budget: 2000
+    hull_thickness_m: 2
+    view: front           # a cup seen from above is a circle; the front-view icon lies on the play plane
+    cutout:               # metal on black above a wooden shelf (shelf starts at sheet row 340)
+      value_min: 0.07
+      flame_hue: []
+      open_px: 0
+      close_px: 1
+      keep_holes_over_px: 40   # the gaps inside the handles
+      ground_row_px: 324
   - id: orb_blue
     size_m: {width: 6, length: 6}
     tri_budget: 200
@@ -122,29 +279,81 @@ pickups:
     note: simple emissive sphere, no reference
 
 projectiles:
+  # Low-poly round shapes so bullets keep their volume under the tilted camera (art/blender/lib/primitive.py).
+  # Sizes are the collision sizes in spec/data/bullets.csv; colors are set at runtime (NamedColors).
   - id: bullet_player
-    size_m: {width: 3, length: 12}
+    size_m: {csv: bullets, row: player_bullet, width_column: Width_m, length_column: Length_m}
+    shape: capsule
     tri_budget: 100
-    note: blue; instanced mesh
   - id: bullet_enemy_round
-    size_m: {width: 8, length: 8}
+    size_m: {csv: bullets, row: enemy_round, width_column: Width_m, length_column: Length_m}
+    shape: sphere
     tri_budget: 100
-    note: red; instanced mesh
   - id: bullet_enemy_long
-    size_m: {width: 5, length: 30}
+    size_m: {csv: bullets, row: enemy_long, width_column: Width_m, length_column: Length_m}
+    shape: capsule
     tri_budget: 100
-    note: red; instanced mesh
 
-background:   # optional, last priority
+background:   # 2D art on flat planes, no Blender. Numbers (speeds, depths, lanes, scale, brightness, seed) are in spec/data/world_config.csv (Bg*).
+  # Pipeline: tools/slice_bg_sheets.py (cut-outs, art/bg_pieces.csv, star tile) -> art/bg_curated.csv (hand-picked ids + role)
+  #   -> tools/build_bg_atlas.py (art/export/bg_atlas.png/.csv) -> tools/setup_background.py (in Unreal: T_/M_ assets)
+  #   -> AStgBackgroundScroller places and scrolls everything at runtime (GAME_SPEC section 7).
   - id: bg_starfield
     ref: art/refs/bg_starfield.jpg
-    note: scrolling texture on a large plane, no mesh work
+    note: rebuilt as art/refs/cutouts/bg/starfield_tile.png (2048 px, seamless), imported as T_BgStars
   - id: bg_platform_kit
     ref: art/refs/bg_platforms.jpg
-    note: slice into separate sprites; place on planes
+    note: 20 m per grid cell; curated pieces in art/bg_curated.csv
   - id: bg_connector_kit
     ref: art/refs/bg_connectors.jpg
-    note: slice into separate sprites; links between platforms
+    note: 20 m per grid cell (x grid spacing; the hand-drawn y lines drift)
   - id: bg_decor_kit
     ref: art/refs/bg_decor.jpg
-    note: slice into separate sprites; decoration on platforms
+    note: 20 m per grid cell in bg_pieces.csv; placed at BgDecorScale (the sheet is drawn larger than the others)
+
+audio:   # Generated by tools/gen_audio.py (numpy synth, deterministic) into audio/export/SW_<id>.wav, 48 kHz 16-bit.
+         # Imported by tools/import_to_unreal.py --audio into /Game/Audio. Replace any WAV with your own of the same
+         # name and re-import; no code changes. Volumes, pitch jitter and rate limits live in UStgSettings (DefaultGame.ini).
+  - id: sfx_shoot
+    note: one machine-gun volley (not per bullet); soft, quiet zap
+    seconds: 0.09
+    channels: 1
+    peak_db: -12
+  - id: sfx_player_hit
+    note: a bullet does damage to the core, or a giant laser starts touching it (once per contact); crunch + alarm blips
+    seconds: 0.5
+    channels: 1
+    peak_db: -3
+  - id: sfx_enemy_explode
+    note: an enemy dies (bosses play it lower); noise burst with a falling boom
+    seconds: 0.9
+    channels: 1
+    peak_db: -4
+  - id: sfx_orb
+    note: blue and yellow orbs share it; short bright chime, rises in pitch during a collection chain
+    seconds: 0.14
+    channels: 1
+    peak_db: -9
+  - id: sfx_trophy
+    note: trophy picked up; three-note bell sparkle
+    seconds: 0.7
+    channels: 1
+    peak_db: -5
+  - id: sfx_bomb
+    note: player bomb; crack, sub boom and a long rumble tail
+    seconds: 2.4
+    channels: 1
+    peak_db: -1.5
+  - id: bgm_space
+    note: normal waves; slow ambient space loop in D minor (pads, sub drone, echoing bells, space wind)
+    seconds: 64          # 8 chords x 8 s; seamless loop
+    channels: 2
+    peak_db: -1
+    loop: true
+  - id: bgm_boss
+    note: boss wave; tense 140 BPM loop in E Phrygian (kick, snare, hats, pulsing bass, ostinato, dissonant strings)
+    bars: 32             # 32 bars of 4/4 at 140 BPM = 54.86 s; seamless loop
+    bpm: 140
+    channels: 2
+    peak_db: -1
+    loop: true

@@ -11,11 +11,13 @@ PlayerMoveLimitLateral,560,m,+/- from field center (40 m margin to field edge wh
 PlayerMoveLimitForward,410,m,+/- from window center (450 - 40 margin)
 PlayerMoveSpeed,400,m/s,ASSUMED A1
 PlayerBulletSpeed,1500,m/s,ASSUMED A2
-PlayerFireRateHz,5,shots/s,spec
+PlayerFireRateHz,5,shots/s,v0.5: x3 (draft 5); v0.7: /3 (was 15)
 PlayerLaneSpacing,10,m,ASSUMED A3 spacing between parallel lanes
 PlayerCoreRadius,5,m,Only the blinking core takes damage
-PlayerHullRadius,18,m,ASSUMED A3 blocks against enemy hulls; no damage
+PlayerHullRadius,18,m,ASSUMED A3 blocks against enemy hulls; no damage. Form 1 size; scaled by ShipScale in player_levels.csv (v0.7)
 PlayerPickupRadius,20,m,ASSUMED A3 orbs and trophies
+PickupMagnetRadius,150,m,ASSUMED A25 orbs and trophies this close to the ship fly to it; also the yellow-orb range (core to enemy hull edge)
+PickupMagnetSpeed,600,m/s,ASSUMED A25 faster than PlayerMoveSpeed so pickups catch a moving ship
 PlayerInvulnSeconds,1.0,s,ASSUMED A4 after a bullet hits the core
 PlayerKnockbackSpeed,150,m/s,ASSUMED A4 on hull-vs-hull contact
 PlayerKnockbackDuration,0.15,s,ASSUMED A4
@@ -36,9 +38,8 @@ TrophyDiameter,20,m,
 OrbFallSpeed,120,m/s,ASSUMED A7
 TrophyFallSpeed,120,m/s,ASSUMED A7
 BlueOrbXp,1,xp,spec (before trophy multiplier)
-PinkOrbXp,1,xp,spec (before trophy multiplier)
-PinkOrbHp,1,hp,spec (before trophy multiplier)
-PinkOrbRange,20,m,Player core to enemy hull edge; ASSUMED A3
+YellowOrbXp,1,xp,spec (before trophy multiplier); was the pink orb
+YellowOrbHp,1,hp,spec (before trophy multiplier)
 TrophyDropChance,0.2,prob,Medium and larger enemies
 TrophyDropOnHit,0,bool,ASSUMED A6: 0 = roll on kill; 1 = roll on every hit (literal spec)
 TrophyLevelMax,6,level,
@@ -47,5 +48,41 @@ BossTrophyDrops,6,count,
 WaveClearDelay,2.0,s,ASSUMED A8
 WavesPerLoop,10,count,Wave 10 is the boss
 IntervalReducePerBossDefeat,0.1,s,Applies to round and long bullet intervals of normal enemies
-BulletDamageBase,5,hp,Round and long bullets
-BulletDamagePerBossDefeat,5,hp,No cap
+BulletDamageBase,10,hp,Round and long bullets (v0.6: x2; was 5)
+BulletDamagePerBossDefeat,20,hp,No cap (v0.6: x4; was 5)
+PlayerStartForward,-300,m,ASSUMED A17 player spawn (forward from window center; lateral 0)
+EnemyEntrySpeed,150,m/s,ASSUMED A18 speed while flying from spawn to seat
+EnemyLaneSpacing,10,m,ASSUMED A19 spacing between parallel enemy bullet lanes (same as A3)
+BgSeed,11,seed,Background layout seed: the same seed always gives the same chunks (section 7)
+BgChunkLength,900,m,Station chunk height (= window height); chunks recycle below the window
+BgChunkWidth,1500,m,Station chunk and star plane width (covers the window with the camera at +/-200 m)
+BgStarSpeed,20,m/s,Star field scroll speed down the screen
+BgStationSpeed,45,m/s,Station layer scroll speed down the screen
+BgStarDepth,-50,m,Star plane height below the play plane
+BgConnectorDepth,-32,m,Connector height (under platforms so their ends tuck in)
+BgPlatformDepth,-30,m,Platform height
+BgDecorDepth,-28,m,Decoration height (on top of platforms)
+BgStarTileSize,1700,m,One repeat of the 2048 px star tile (about 1.2 px per m like the screen)
+BgLaneLateral1,-400,m,Lane centers of the platform lanes (lateral)
+BgLaneLateral2,0,m,
+BgLaneLateral3,400,m,
+BgLaneGapMin,60,m,Gap between consecutive platforms in a lane
+BgLaneGapMax,140,m,
+BgConnectorTuckMin,6,m,How far a connector end slides under a platform
+BgConnectorTuckMax,16,m,
+BgBridgesPerLanePair,2,count,Bridges between two neighbouring lanes per chunk (when platforms line up)
+BgJunctionChance,0.5,prob,Chance that a bridge of 3+ segments gets a junction piece at its middle
+BgDecorMin,3,count,Decorations per platform
+BgDecorMax,8,count,
+BgDecorScale,0.15,ratio,Decor sheet scale vs 20 m per grid cell (the decor sheet is drawn larger than the others)
+BgDecorMargin,2,m,Minimum gap between decorations and from the platform rim
+BgMaskCell,2,m,Grid cell of the platform walkable masks (tools/build_bg_atlas.py)
+BgDeckRim,4,m,Width of the raised platform rim kept free of decorations (tools/build_bg_atlas.py)
+BgBrightness,0.42,ratio,Station layer brightness multiplier (readability)
+BgSaturation,0.5,ratio,Station layer saturation (0 gray .. 1 original)
+BgStarBrightness,0.8,ratio,Star field brightness multiplier (the tile is already dimmed)
+BgStarSaturation,0.6,ratio,Star field saturation
+CameraProjection,1,enum,1 = perspective; 0 = orthographic (section 2)
+CameraPitchDeg,-70,deg,Camera pitch: -90 looks straight down; the camera tilts forward (up the screen)
+CameraFovDeg,38,deg,Perspective only: vertical field of view of the 8:9 battle window
+ViewEdgeMargin,10,m,Enemies spawn and bullets are culled at least this far outside the visible area

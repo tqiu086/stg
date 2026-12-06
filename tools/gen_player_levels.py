@@ -9,6 +9,9 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "spec", "data", "player_levels.csv")
+LASER_DAMAGE_FACTOR = 2.5   # v0.5: laser tick damage x2.5 (draft: 2 at level 1, +1 per level)
+XP_FACTOR = 6               # v0.6: XP needed per level x2, v0.7: x3 more (draft: 100 / 250 / 500 / 1000 / 2000)
+SHIP_SCALE_PER_FORM = 0.25  # v0.7: ship (hull) size +0.25 per form change; the core keeps its size
 
 
 def xp_to_next(level: int) -> int:
@@ -46,16 +49,17 @@ for lv in range(1, 16):
     rows.append({
         "Level": lv,
         "Form": (lv - 1) // 3 + 1,
-        "XpToNext": xp_to_next(lv),
+        "XpToNext": XP_FACTOR * xp_to_next(lv),
         "MaxHp": 100 + 50 * (lv - 1),
         "BulletDamage": lv,
         "VerticalLanes": vert,
         "SideLanesPerSide": side,
         "SideAngleDeg": 15 if side else 0,
-        "LaserTickDamage": 2 + (lv - 1),
+        "LaserTickDamage": LASER_DAMAGE_FACTOR * (2 + (lv - 1)),
         "LaserWidthM": 5 + (lv - 1),
         "BombDamage": 40 + 10 * (lv - 1),
         "BombCooldownS": 120 - 5 * (lv - 1),
+        "ShipScale": 1 + SHIP_SCALE_PER_FORM * ((lv - 1) // 3),
     })
 
 with open(OUT, "w", newline="", encoding="utf-8") as f:

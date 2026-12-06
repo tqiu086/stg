@@ -1,0 +1,39 @@
+id,role,note
+platform_r18_c01,platform,long L (the big L-shaped one)
+platform_r16_c02,platform,short L / corner
+platform_r20_c03,platform,long straight strip (vertical)
+platform_r22_c02,platform,long straight strip (horizontal)
+platform_r04_c03,platform,long diagonal with dome
+platform_r12_c02,platform,wide chevron
+platform_r16_c06,platform,triangular ring with hole (r19_c07 and r21_c05 are near-duplicates)
+platform_r05_c07,platform,octagon (r08_c07 r10_c07 r13_c07 are duplicates)
+connector_r00_c02,link,straight grated walkway
+connector_r01_c16,junction,T junction (r01_c23 r01_c29 are near-duplicates)
+connector_r03_c32,junction,4-way cross
+connector_r02_c39,spare,diagonal walkway
+connector_r06_c33,link,straight truss (r07_c26 r11_c26 are duplicates)
+connector_r11_c37,bridge,arched truss bridge
+connector_r08_c38,link,vertical truss (r08_c40 is a near-duplicate)
+connector_r15_c09,link,straight pipe bundle
+connector_r16_c19,link,vertical pipe rack
+connector_r03_c18,link,tube corridor with side pipe
+decor_r05_c16,decor,radar dish on pad (unarmed; r06_c07 r06_c23 are gun turrets and excluded)
+decor_r08_c30,decor,dome
+decor_r08_c36,decor,vent housing
+decor_r04_c50,decor,crane
+decor_r04_c54,decor,dish antenna tower
+decor_r07_c41,decor,lattice tower
+decor_r03_c29,decor,octagonal tank block
+decor_r03_c35,decor,generator box
+decor_r14_c36,decor,pipe elbow bundle
+decor_r13_c36,decor,U pipe
+decor_r15_c43,decor,barrel (r15_c46 is a duplicate)
+decor_r15_c40,decor,gas canister
+decor_r19_c33,decor,spherical tank (r19_c36 is a duplicate)
+decor_r19_c41,decor,crates and barrels
+decor_r19_c44,decor,crates
+decor_r23_c04,decor,closed round hatch
+decor_r27_c23,decor,large round hatch
+decor_r28_c09,decor,hex hatch with dim glow (framed; free cyan discs r23_c13 r23_c23 excluded: read as XP orbs)
+decor_r24_c38,decor,wall corner
+decor_r29_c37,decor,spiked fence wall

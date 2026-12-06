@@ -46,3 +46,12 @@ __pycache__/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Per-user Unreal content and editor leftovers
+Content/Developers/
+Content/Collections/
+*.uasset.tmp
+*.blend@
+
+# Editor workspaces
+*.code-workspace

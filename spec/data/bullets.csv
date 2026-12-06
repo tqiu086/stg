@@ -1,4 +1,4 @@
 Id,Speed_mps,Length_m,Width_m,Color,Note
 player_bullet,1500,12,3,blue,Damage = player level (see player_levels.csv)
-enemy_round,500,8,8,red,Circle bullet
-enemy_long,2000,30,5,red,Capsule bullet
+enemy_round,50,8,8,red,Circle bullet (v0.5: /2.5)
+enemy_long,200,30,5,red,Capsule bullet (v0.5: /2.5)

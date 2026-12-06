@@ -14,6 +14,7 @@ Vertical shoot-'em-up with a top-down orthographic camera. Read `spec/GAME_SPEC.
 ## Repo map
 - `spec/` game rules and data tables (source of truth for numbers)
 - `art/refs/` the user's 2D drafts. `art/manifest.yaml` lists every asset. `art/blender/` build scripts. `art/export/` FBX output (generated, do not hand-edit)
+- `audio/export/` generated WAVs (`tools/gen_audio.py`; replace a file with your own of the same name and re-import)
 - `tools/` generators, validators, Unreal import script
 - `Source/Stg/` C++ gameplay. `Content/` Unreal assets
 
@@ -30,16 +31,18 @@ Vertical shoot-'em-up with a top-down orthographic camera. Read `spec/GAME_SPEC.
 - Tier 1: simple extruded or beveled hull plus the user's concept art as the top-down base color (emissive for glows). Tier 2: hand-modeled hard surface, only when time allows.
 - After building: render top and 3/4 previews, compare with the reference, iterate at most 3 rounds, then show the user. Run `tools/validate_asset.py` (dimensions, origin, applied scale, naming, tris) before export.
 - Muzzles are empties named `SOCKET_Muzzle_01...`; they import as sockets.
-- Naming: `SM_` static mesh, `T_` texture, `M_` material, `MI_` instance, `DT_` data table, `BP_` blueprint.
+- Naming: `SM_` static mesh, `T_` texture, `M_` material, `MI_` instance, `DT_` data table, `BP_` blueprint, `SW_` sound wave.
 - Export FBX with fixed axes and scale; import with `tools/import_to_unreal.py` through `-ExecutePythonScript`, or through an Unreal MCP when the editor is open.
 
 ## Commands (checked on this machine 2026-11-18)
 Engine is UE 5.8.4 at `D:\UE_5.8` (not Program Files). Project file is `stg.uproject`, module `stg`, editor target `stgEditor`. Visual Studio Community 2026 at `D:\vs\1`; UBT picks MSVC 14.50.35717 and Windows SDK 10.0.22621. Run UE commands from PowerShell: Git Bash `cmd //c` mangles the quoted paths.
 - Blender (5.3.0), verified headless: `& "D:\blender\blender.exe" --background --python <script> -- <args>`
 - Build (verified, full Development Editor build succeeds in about 46 s): `& "D:\UE_5.8\Engine\Build\BatchFiles\Build.bat" stgEditor Win64 Development "D:\unreal projects\Stg\stg\stg.uproject" -WaitMutex`. Close the editor first; UBT refuses to build while Live Coding is active (or press Ctrl+Alt+F11 in the editor).
-- Run editor script (path verified, not yet run): `& "D:\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "D:\unreal projects\Stg\stg\stg.uproject" -ExecutePythonScript=tools/import_to_unreal.py`
-- Automation tests (path verified, not yet run): `& "D:\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "D:\unreal projects\Stg\stg\stg.uproject" -ExecCmds="Automation RunTests Stg; Quit" -unattended -nullrhi -log`
-- Regenerate player table, verified (Python at `D:\conda\python`, prints total XP 9550): `python tools/gen_player_levels.py`
+- Run editor script (verified 2026-11-18, editor closed). The script path must be absolute; a relative one resolves against the engine's Binaries folder: `& "D:\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "D:\unreal projects\Stg\stg\stg.uproject" -ExecutePythonScript="D:/unreal projects/Stg/stg/tools/setup_background.py" -unattended -stdout`
+- Scenarios (verified; build first, editor closed): `powershell -File tools/run_scenario.ps1 -Scenario BG` (A-G, BG, MOUSE, PERF, SHOW, CAM, BAL, SND; add `-Extra "-StgNoBackground"` for a frame-cost baseline, or `-Extra "-StgCamProjection=0 -StgCamPitch=-80"` to try a camera without editing the CSV; `-Extra "-StgDebugBorders"` draws the battlefield, move-limit and seating-zone lines, which are off by default). Screenshots go to `Saved/StgShots/`.
+- Automation tests (verified; build first, editor closed): `& "D:\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "D:\unreal projects\Stg\stg\stg.uproject" -ExecCmds="Automation RunTests Stg.; Quit" -unattended -nullrhi -nosplash -nosound -stdout -FullStdOutLogOutput`. Keep the trailing dot in `Stg.`: plain `Stg` also matches engine tests such as `ConstGet`. Results are the `LogAutomationController` lines in stdout; the last line is `TEST COMPLETE. EXIT CODE: 0`.
+- Audio (verified 2026-12-05): `python tools/gen_audio.py` (about 12 s; writes `audio/export/SW_*.wav`), then import with the editor script command above using `-ExecutePythonScript="D:/unreal projects/Stg/stg/tools/import_to_unreal.py --audio"`. Scenarios run with `-nosound -benchmark` (both turn audio off), so SND checks the counted plays, not the speakers.
+- Regenerate player table, verified (Python at `D:\conda\python`, prints total XP 57300): `python tools/gen_player_levels.py`
 
 ## Working agreements
 - Order of work: setup, one ship end to end, greybox game with placeholders, art batch, polish, optional background. Gameplay never waits for art.
